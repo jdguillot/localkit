@@ -43,8 +43,12 @@ echo "base  upstream/beta $(git rev-parse --short HEAD)"
 while read -r kind ref; do
     case "$kind" in
     pr)
-        state=$(gh pr view "$ref" -R "$UPSTREAM_REPO" --json state,mergedAt \
-            --jq 'if .mergedAt then "MERGED" else .state end')
+        # gh prints usage hints on stderr for open PRs; only its failure matters.
+        if ! state=$(gh pr view "$ref" -R "$UPSTREAM_REPO" --json state,mergedAt \
+            --jq 'if .mergedAt then "MERGED" else .state end' 2>/dev/null); then
+            echo "Could not look up PR #$ref on $UPSTREAM_REPO (is gh logged in?)" >&2
+            exit 1
+        fi
         if [[ $state == MERGED ]]; then
             echo "skip  PR #$ref - merged upstream; remove it from $list"
             continue
