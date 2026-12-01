@@ -32,7 +32,9 @@ so PetKit devices run on the local network and show up in Home Assistant.
   - Add the branch to `local-branches.txt`.
 - **Stay mergeable with upstream.**
   - Don't reformat, reorder or "clean up" lines you aren't otherwise changing.
-    `fmt-php` formats only files you've modified, which is deliberate.
+    `pint --dirty` (`fmt-php`) reformats *whole* modified files, and upstream
+    files rarely pass Pint, so in an upstream file use `lint-php` and fix only
+    your own lines; run `fmt-php` only on files you created.
   - Don't run `composer update` or `npm update`: lockfile churn conflicts with
     upstream.
 - **Don't push to `upstream`, comment on upstream issues or PRs, or open PRs
@@ -52,7 +54,7 @@ mosquitto clients, sqlite, telnet, ripgrep, fd, ast-grep, jq, gh, shellcheck).
 - **Commands:**
   - `setup` installs the dependencies.
   - `tests` runs PHPUnit.
-  - `fmt-php` / `lint-php` format or check the PHP you changed.
+  - `fmt-php` / `lint-php` format or check the PHP files you changed (whole files).
   - `lint-sh` shellchecks the tracked scripts.
   - `mqtt-watch -h <host>` follows the MQTT traffic.
   - `rebuild-local` rebuilds the integration branch.
