@@ -1,0 +1,7 @@
+#!/command/with-contenv bash
+# Laravel's scheduler: without it no Schedule:: entry in routes/console.php
+# ever runs - notably app:cleanup-activity-log, the daily retention cleanup.
+echo "Localkit: Scheduler";
+exec 2>&1
+cd /var/www/html
+exec php artisan schedule:work
