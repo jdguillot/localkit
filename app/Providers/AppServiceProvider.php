@@ -7,6 +7,7 @@ use App\Localkit\OTA;
 use App\Management\Rtsp;
 use App\Management\S6;
 use App\Models\User;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\ServiceProvider;
@@ -62,5 +63,15 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->bind(OTA::class, fn() => new OTA());
 
+        // Set here rather than in bootstrap/app.php: the config (and with it
+        // TRUSTED_PROXIES) is loaded by now, also from the config cache, and
+        // the TrustProxies middleware has not run yet.
+        $trustedProxies = array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) config('localkit.trusted_proxies'))
+        )));
+        if ($trustedProxies !== []) {
+            TrustProxies::at($trustedProxies === ['*'] ? '*' : $trustedProxies);
+        }
     }
 }

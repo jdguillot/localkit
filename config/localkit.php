@@ -6,6 +6,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Trusted reverse proxies
+    |--------------------------------------------------------------------------
+    |
+    | When the panel is served through a reverse proxy that terminates TLS,
+    | the proxy's X-Forwarded-* headers have to be trusted, or every URL the
+    | panel generates (assets, Livewire's endpoint) stays http:// and browsers
+    | block it as mixed content on the https page. Comma-separated IPs or
+    | CIDR ranges of the proxy, or `*`. Unset: no proxy is trusted.
+    |
+    */
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
+    /*
+    |--------------------------------------------------------------------------
     | BLE Provisioning
     |--------------------------------------------------------------------------
     |
