@@ -27,3 +27,12 @@ storage/localkit.sqlite
 /IMPLEMENT
 .DS_Store
 /s3
+
+# Dev environment (flake.nix / devenv / direnv)
+/.devenv/
+/.direnv/
+/devenv.local.nix
+/result
+/result-*
+# SQLite file the test suite creates (phpunit.xml sets DB_DATABASE=testing)
+/testing

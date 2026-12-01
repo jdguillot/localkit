@@ -1,5 +1,40 @@
 # Localkit
 
+> [!NOTE]
+> **This is a personal fork of [dwyschka/localkit](https://github.com/dwyschka/localkit).**
+> Upstream is the real project: report issues there, and use [localkit.io](https://localkit.io)
+> for documentation. Everything below this note is upstream's README.
+
+## About this fork
+
+The fork has four purposes:
+
+- **A safe copy.** If upstream development stops or the repository disappears, the code and
+  its history are still here.
+- **A local-only Eversweet Ultra (W7H).** The goal is a PetKit water fountain with every control
+  and sensor it shipped with, in Home Assistant, with no PetKit cloud or app involved.
+- **Hardening.** It changes the defaults that are unsafe on a shared network: a per-install
+  `APP_KEY`, debug mode off, and no login bypass unless asked for. Planned next are camera (RTSP)
+  passwords, a certificate authority of our own instead of the maintainer's, and authentication
+  on the MQTT broker.
+- **Not waiting on review.** Upstream pull requests this setup needs are used here before they
+  are merged.
+
+**It follows upstream rather than diverging.** Every change is a small topic branch cut from
+upstream `beta` and is meant to go back as a pull request. When upstream merges one, it is
+dropped here.
+
+| Branch | What it is |
+|---|---|
+| `local` | What actually runs: upstream `beta` plus everything listed in [`local-branches.txt`](local-branches.txt), rebuilt by `scripts/rebuild-local.sh` |
+| `beta`, `main` | Unmodified mirrors of upstream's branches |
+| everything else | Topic branches, each one change aimed at an upstream PR |
+
+**Development:** `flake.nix` provides a [devenv](https://devenv.sh) shell (`direnv allow`, then
+`menu`). Instructions for coding agents are in [`AGENTS.md`](AGENTS.md).
+
+---
+
 <p align="center">
 <img src="resources/images/logo.svg" width="150px">
 </p>

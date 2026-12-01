@@ -1,0 +1,13 @@
+# What the `local` branch adds on top of upstream/beta, merged in this order by
+# scripts/rebuild-local.sh (devenv: `rebuild-local`).
+#
+#   pr <number>     an upstream pull request, fetched from pull/<number>/head
+#   branch <name>   one of our own topic branches (local, else origin/<name>)
+#
+# Drop a line once upstream has merged it; the script also skips merged PRs.
+
+pr 85                   # Eversweet Ultra binary sensors stuck at unknown (closed upstream until tested on a device)
+pr 81                   # per-process MQTT publisher client ids - set MQTT_CLIENT_ID_PER_PROCESS=true
+pr 75                   # RTSP digest auth - use CAMERA_RTSP_USER/PASSWORD; its telnet action stores the password in device settings
+branch secure-defaults  # own APP_KEY per install, APP_DEBUG off, BYPASS_AUTH off by default, drop partition.bin
+branch dev-tooling      # fork README, flake.nix/devenv shell, AGENTS.md + skills, this script
