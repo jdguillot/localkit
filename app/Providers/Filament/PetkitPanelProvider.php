@@ -93,15 +93,17 @@ class PetkitPanelProvider extends PanelProvider
                 \Filament\View\PanelsRenderHook::HEAD_END,
                 fn (): string => <<<'HTML'
                 <style>
-                    /* Lay the per-card control buttons out as a tidy 2-per-row grid. */
-                    .fi-ta-content-ctn .fi-ta-actions {
+                    /* Lay the per-card control buttons out as a tidy 2-per-row grid.
+                       Card layouts only (tables with contentGrid()): in a plain table
+                       the grid squeezed the row actions on top of each other. */
+                    .fi-ta-content-grid .fi-ta-actions {
                         display: grid;
                         grid-template-columns: repeat(2, minmax(0, 1fr));
                         gap: 0.5rem;
                         width: 100%;
                     }
-                    .fi-ta-content-ctn .fi-ta-actions > * { width: 100%; }
-                    .fi-ta-content-ctn .fi-ta-actions .fi-btn { width: 100%; justify-content: center; }
+                    .fi-ta-content-grid .fi-ta-actions > * { width: 100%; }
+                    .fi-ta-content-grid .fi-ta-actions .fi-btn { width: 100%; justify-content: center; }
 
                     /* Center the top navigation between the logo and the user menu. */
                     .fi-topbar-nav-groups {
