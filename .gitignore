@@ -3,6 +3,7 @@
 /public/hot
 /public/storage
 /storage/*.key
+/storage/database/app.key
 /storage/pail
 /vendor
 .env
