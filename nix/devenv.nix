@@ -60,7 +60,7 @@ in
 
   scripts = {
     fmt-php = {
-      description = "Format the PHP files you changed (pint --dirty); never touches untouched upstream files";
+      description = "Format the PHP files you changed (pint --dirty, whole files: for upstream files prefer lint-php)";
       exec = ''vendor/bin/pint --dirty "$@"'';
     };
     lint-php = {
