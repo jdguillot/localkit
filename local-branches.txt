@@ -12,4 +12,6 @@ pr 75                   # RTSP digest auth - use CAMERA_RTSP_USER/PASSWORD; its 
 branch secure-defaults  # own APP_KEY per install, APP_DEBUG off, BYPASS_AUTH off by default, drop partition.bin
 branch trusted-proxies  # TRUSTED_PROXIES: https panel behind a reverse proxy (traefik)
 branch w7h-ip-from-heartbeat  # fill an empty device IP from the heartbeat (camera preview, telnet)
+branch scheduler        # run Laravel's scheduler so the daily retention cleanup actually runs
+branch scope-card-action-css  # card-grid action CSS no longer squeezes plain table actions (Services page)
 branch dev-tooling      # fork README, flake.nix/devenv shell, AGENTS.md + skills, this script
