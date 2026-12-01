@@ -12,19 +12,30 @@ changes and get the user's go-ahead.
 **Access:** `telnet <device-ip>`, user `root`, password `while(&P`. This
 password is published; telnet stays enabled after the install.
 
+## How the W7H boots (firmware 456)
+
+`/soc/scripts/system_init.sh` runs `/opt/app_init.sh` if that file exists, and
+otherwise the stock `/app/script/app_init.sh`, which lives inside the read-only
+app image `/opt/app.img`, mounted at `/app`. A stock W7H has **no**
+`/opt/app_init.sh`: it is purely the hook Localkit's installer adds. `/opt`
+also holds `region` (`US`/`EU`) and `cloudDomain`.
+
 ## 1. Back up first (once, before the first install)
 
 ```sh
 cat /opt/version                                   # note firmwareVer
-mkdir -p /tmp/bak && cp /opt/app_init.sh /tmp/bak/
-pktool cfg dump /opt/user.conf /tmp/bak/user.json  # API servers, DNS, Wi-Fi, ids
-pktool cfg dump /opt/dev.conf  /tmp/bak/dev.json   # model, identity
-ls -la /opt /opt/localkit 2>/dev/null
+pktool cfg dump /opt/user.conf /tmp/lkbak-user.json  # API servers, DNS, Wi-Fi, ids
+pktool cfg dump /opt/dev.conf  /tmp/lkbak-dev.json   # model, identity
+cd / && sha256sum opt/*.conf opt/version opt/region opt/cloudDomain opt/app.img tmp/lkbak-*.json
+cd / && tar czf - opt/dev.conf opt/user.conf opt/version opt/region opt/cloudDomain opt/data tmp/lkbak-*.json | base64
+cd / && tar czf - opt/app.img | base64             # stock app: ctrl, ca.crt, app_init.sh
+rm -f /tmp/lkbak-*.json
 ```
 
-Copy `/tmp/bak` off the device, e.g. `cat` each file over the telnet session
-into a local file, and confirm the copies are non-empty. `/tmp` is RAM and is
-lost on reboot.
+Capture the base64 output locally, decode it, extract it, and check it against
+the on-device `sha256sum` list. `/tmp` is RAM, so nothing is left behind. The
+backup contains the Wi-Fi password and the device secret: keep it private and
+never commit it.
 
 ## 2. Install
 
@@ -78,9 +89,16 @@ The patched `ctrl` in `/opt/localkit/files` was built from the old
 patched copy is missing, the stock `ctrl` runs and the device talks to the
 PetKit cloud again.
 
-## 5. Rollback (untested; nobody has documented doing this)
+## 5. Rollback (untested, but follows from the boot logic above)
 
-1. Restore the stock `app_init.sh` to `/opt/app_init.sh`.
-2. Restore `user.conf` from the backup with `pktool cfg save <file> /opt/user.conf`.
-3. `rm -rf /opt/localkit`, then `reboot`.
-4. Remove the DNS overrides for the device.
+1. `rm -f /opt/app_init.sh` and `rm -rf /opt/localkit`, so the stock
+   `/app/script/app_init.sh` runs again.
+2. Restore the `serverInfo` block (`apiServers`, `ipServers`, `dns`) from the
+   backed-up `lkbak-user.json`:
+   - `pktool cfg dump /opt/user.conf /tmp/cfg`;
+   - edit the dump;
+   - `pktool cfg save /tmp/cfg /opt/user.conf`.
+
+   Change only those keys, because the rest of `user.conf` changes during
+   normal use.
+3. `reboot`, and remove the DNS overrides for the device.
