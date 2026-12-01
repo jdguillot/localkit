@@ -40,6 +40,8 @@ class HeartbeatController extends Controller
             'last_heartbeat' => time()
         ]);
 
+        $this->rememberAddress($device, $request);
+
         Log::info('Heartbeat', ['device' => $deviceId, 'request' => $request->all()]);
 
         // A device we provisioned over BLE has no telnetd running yet. While the
@@ -56,5 +58,35 @@ class HeartbeatController extends Controller
         }
 
         return new HeartbeatResource($device);
+    }
+
+    /**
+     * Fill in the device's address from the heartbeat when it has none.
+     *
+     * The camera stream and telnet both aim at states.ipAddress, which comes
+     * from the device's own state report - and some firmwares never put it
+     * there (the Eversweet Ultra on 456 does not). The heartbeat comes
+     * straight from the device, so its source address is the device's. A
+     * reported or hand-set address is never overwritten.
+     *
+     * Saved quietly: the address is not a device setting, so there is
+     * nothing to push back to the device, and Home Assistant gets it with the
+     * next state publish.
+     */
+    private function rememberAddress(Device $device, Request $request): void
+    {
+        $address = $request->ip();
+        if (! filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+            return;
+        }
+
+        $configuration = $device->configuration ?? [];
+        if (! empty($configuration['states']['ipAddress'] ?? null)) {
+            return;
+        }
+
+        $configuration['states']['ipAddress'] = $address;
+        $device->configuration = $configuration;
+        $device->saveQuietly();
     }
 }
