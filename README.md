@@ -2,33 +2,29 @@
 
 > [!NOTE]
 > **This is a personal fork of [dwyschka/localkit](https://github.com/dwyschka/localkit).**
-> Upstream is the real project: report issues there, and use [localkit.io](https://localkit.io)
-> for documentation. Everything below this note is upstream's README.
+> For documentation see [localkit.io](https://localkit.io), and please report issues and
+> discussion upstream. Everything below this note is upstream's README.
 
 ## About this fork
 
-The fork has four purposes:
+I use Localkit to run a PetKit Eversweet Ultra (W7H) entirely locally with Home Assistant.
+This fork is where I work on that setup, with the aim of contributing whatever turns out
+useful back to the project.
 
-- **A safe copy.** If upstream development stops or the repository disappears, the code and
-  its history are still here.
-- **A local-only Eversweet Ultra (W7H).** The goal is a PetKit water fountain with every control
-  and sensor it shipped with, in Home Assistant, with no PetKit cloud or app involved.
-- **Hardening.** It changes the defaults that are unsafe on a shared network: a per-install
-  `APP_KEY`, debug mode off, and no login bypass unless asked for. Planned next are camera (RTSP)
-  passwords, a certificate authority of our own instead of the maintainer's, and authentication
-  on the MQTT broker.
-- **Not waiting on review.** Upstream pull requests this setup needs are used here before they
-  are merged.
-
-**It follows upstream rather than diverging.** Every change is a small topic branch cut from
-upstream `beta` and is meant to go back as a pull request. When upstream merges one, it is
-dropped here.
+- **Contributing upstream.** Changes are made as small topic branches from upstream `beta`,
+  each one intended to be offered as a pull request.
+- **Testing on real hardware.** Open upstream pull requests that touch my setup are tested
+  here on a W7H, so I can report back how they behave on a device.
+- **Security hardening.** Proposed safer defaults: a per-install `APP_KEY`, debug mode off,
+  and login required unless explicitly bypassed. Ideas being explored next are camera (RTSP)
+  passwords, installing a self-generated certificate authority, and MQTT broker
+  authentication.
 
 | Branch | What it is |
 |---|---|
-| `local` | What actually runs: upstream `beta` plus everything listed in [`local-branches.txt`](local-branches.txt), rebuilt by `scripts/rebuild-local.sh` |
+| `local` | What I run: upstream `beta` plus the pull requests and topic branches listed in [`local-branches.txt`](local-branches.txt), rebuilt by `scripts/rebuild-local.sh` |
 | `beta`, `main` | Unmodified mirrors of upstream's branches |
-| everything else | Topic branches, each one change aimed at an upstream PR |
+| everything else | Topic branches, each one change intended for an upstream pull request |
 
 **Development:** `flake.nix` provides a [devenv](https://devenv.sh) shell (`direnv allow`, then
 `menu`). Instructions for coding agents are in [`AGENTS.md`](AGENTS.md).
